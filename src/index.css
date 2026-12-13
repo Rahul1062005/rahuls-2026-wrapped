@@ -94,6 +94,31 @@ html:not(.dark)[data-palette="espresso"] {
   --accent-soft: rgba(184, 68, 36, 0.1);
 }
 
+/* Optional Background Palette: Velvet Burgundy */
+html.dark[data-palette="burgundy"] {
+  --bg-canvas: #22141a;
+  --bg-surface: #2d1b23;
+  --bg-surface-hover: #38222c;
+  --bg-surface-muted: #3f2631;
+  --bg-nav: rgba(34, 20, 26, 0.92);
+  --text-primary: #f6eff1;
+  --text-secondary: #d1bec6;
+  --text-muted: #9b848e;
+  --accent: #f47264;
+  --accent-soft: rgba(244, 114, 100, 0.15);
+  --scrollbar-thumb: #4b2d39;
+  --scrollbar-thumb-hover: #643c4c;
+}
+
+html:not(.dark)[data-palette="burgundy"] {
+  --bg-canvas: #f6eff1;
+  --bg-surface: #fcf8f9;
+  --bg-surface-muted: #eadce0;
+  --bg-nav: rgba(246, 239, 241, 0.92);
+  --accent: #be3b31;
+  --accent-soft: rgba(190, 59, 49, 0.1);
+}
+
 /* Optional Background Palette: Charcoal Plum */
 html.dark[data-palette="plum"] {
   --bg-canvas: #1b1626;

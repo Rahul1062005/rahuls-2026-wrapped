@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 import { CATEGORIES, SECTIONS, wrappedData } from '../data/wrappedData';
 import { HeroHeader } from '../components/HeroHeader';
 import { CategoryNav } from '../components/CategoryNav';
@@ -24,7 +25,10 @@ export function HomePage({
     return counts;
   }, []);
 
-  const activeCategory = CATEGORIES.find((c) => c.id === activeCategoryId) || CATEGORIES[0];
+  const activeIndex = CATEGORIES.findIndex((c) => c.id === activeCategoryId);
+  const safeIndex = activeIndex >= 0 ? activeIndex : 0;
+  const activeCategory = CATEGORIES[safeIndex];
+  const nextCategory = CATEGORIES[(safeIndex + 1) % CATEGORIES.length];
   const categoryData = wrappedData[activeCategory.id] || {};
 
   const visibleSections = SECTIONS.filter(
@@ -57,15 +61,33 @@ export function HomePage({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Centered Category Heading ("Movies" etc. in the middle) */}
+            {/* Centered Category Heading ("Movies" etc. in the middle) with Pop-out Next Arrow */}
             <div className="mb-10 border-b border-[var(--border-subtle)] pb-7">
               <div className="text-center">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
                   Category
                 </p>
-                <h2 className="mt-1.5 font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
-                  {activeCategory.label}
-                </h2>
+
+                <div className="mt-2 flex justify-center">
+                  <motion.button
+                    type="button"
+                    onClick={() => onSelectCategory(nextCategory.id)}
+                    aria-label={`Switch to next category: ${nextCategory.label}`}
+                    title={`Next category: ${nextCategory.label}`}
+                    whileHover={{ scale: 1.06, y: -3 }}
+                    whileTap={{ scale: 0.98 }}
+                    transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+                    className="group inline-flex cursor-pointer items-center gap-3.5 rounded-md border border-transparent px-4 py-1.5 transition-colors duration-200 hover:border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] hover:shadow-[var(--shadow-pop)] focus:outline-none"
+                  >
+                    <h2 className="font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                      {activeCategory.label}
+                    </h2>
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 group-hover:translate-x-1 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white sm:h-10 sm:w-10">
+                      <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+                    </span>
+                  </motion.button>
+                </div>
+
                 <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
                   {activeCategory.tagline}
                 </p>
