@@ -48,7 +48,7 @@ export function HomePage({
         countsByCategory={countsByCategory}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10 sm:px-10 sm:py-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
@@ -123,7 +123,7 @@ export function HomePage({
       </main>
 
       <footer className="border-t border-[var(--border-subtle)] py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-5 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-8">
+        <div className="flex w-full flex-col items-start justify-between gap-2 px-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-12 lg:px-16">
           <span>Rahul&apos;s 2026 Wrapped</span>
           <span>Movies · Series · K-Dramas · Anime · Games</span>
         </div>

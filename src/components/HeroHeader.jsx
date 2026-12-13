@@ -9,9 +9,9 @@ export function HeroHeader() {
 
   return (
     <>
-      <header className="mx-auto max-w-6xl px-5 pt-7 pb-10 sm:px-8 sm:pt-10 sm:pb-12">
+      <header className="w-full px-6 pt-7 pb-10 sm:px-12 sm:pt-9 sm:pb-12 lg:px-16">
         {/* Top Masthead Bar */}
-        <div className="mb-10 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
+        <div className="mb-9 flex items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
             Rahul · 2026 Archive
           </span>
@@ -35,7 +35,7 @@ export function HeroHeader() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-3xl"
+          className="max-w-4xl"
         >
           <h1 className="font-serif text-4xl leading-[1.06] tracking-[-0.015em] text-[var(--text-primary)] sm:text-5xl md:text-6xl">
             Hi, I&apos;m Rahul — Welcome to My{' '}

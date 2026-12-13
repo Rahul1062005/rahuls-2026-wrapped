@@ -7,7 +7,7 @@ export function CategoryNav({ categories, activeCategoryId, onSelectCategory, co
       aria-label="Media Categories"
       className="sticky top-0 z-30 border-y border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-md transition-colors duration-300"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="w-full px-6 sm:px-12 lg:px-16">
         <div
           role="tablist"
           aria-label="Categories"
