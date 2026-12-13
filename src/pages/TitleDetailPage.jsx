@@ -72,7 +72,7 @@ export function TitleDetailPage({ onSelectCategory }) {
   );
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+    <div className="relative z-10 min-h-screen text-[var(--text-primary)] transition-colors duration-300">
       {/* Sticky Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">

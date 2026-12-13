@@ -38,7 +38,7 @@ export function HomePage({
     );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+    <div className="relative z-10 flex min-h-screen flex-col text-[var(--text-primary)] transition-colors duration-300">
       <HeroHeader />
 
       <CategoryNav
@@ -57,20 +57,22 @@ export function HomePage({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Centered Category Heading */}
-            <div className="mb-10 text-center">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
-                Category
-              </p>
-              <h2 className="mt-1.5 font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
-                {activeCategory.label}
-              </h2>
-              <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
-                {activeCategory.tagline}
-              </p>
+            {/* Centered Category Heading ("Movies" etc. in the middle) */}
+            <div className="mb-10 border-b border-[var(--border-subtle)] pb-7">
+              <div className="text-center">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+                  Category
+                </p>
+                <h2 className="mt-1.5 font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                  {activeCategory.label}
+                </h2>
+                <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+                  {activeCategory.tagline}
+                </p>
+              </div>
 
               {visibleSections.length > 0 && (
-                <div className="mt-5 flex justify-center">
+                <div className="mt-5 flex justify-end">
                   <button
                     type="button"
                     onClick={() =>
@@ -82,7 +84,7 @@ export function HomePage({
                     }
                     className="cursor-pointer rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   >
-                    {allExpanded ? 'Collapse All Sections' : 'Expand All Sections'}
+                    {allExpanded ? 'Collapse All' : 'Expand All'}
                   </button>
                 </div>
               )}
@@ -95,8 +97,7 @@ export function HomePage({
                   return (
                     <MediaSection
                       key={section.key}
-                      title={section.title}
-                      subtitle={section.subtitle}
+                      section={section}
                       items={categoryData[section.key] || []}
                       isExpanded={Boolean(expandedSections[key])}
                       onToggle={() => onToggleSection(activeCategory.id, section.key)}

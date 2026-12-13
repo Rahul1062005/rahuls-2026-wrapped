@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { CATEGORIES } from './data/wrappedData';
+import { InteractiveBackground } from './components/InteractiveBackground';
 import { HomePage } from './pages/HomePage';
 import { TitleDetailPage } from './pages/TitleDetailPage';
 
@@ -29,6 +30,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
+      <InteractiveBackground />
       <BrowserRouter>
         <Routes>
           <Route

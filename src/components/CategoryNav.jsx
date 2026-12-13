@@ -11,7 +11,7 @@ export function CategoryNav({ categories, activeCategoryId, onSelectCategory, co
         <div
           role="tablist"
           aria-label="Categories"
-          className="no-scrollbar flex items-center justify-start gap-6 overflow-x-auto sm:justify-center sm:gap-9"
+          className="no-scrollbar flex items-center justify-start gap-6 overflow-x-auto sm:gap-9"
         >
           {categories.map((category) => {
             const isActive = category.id === activeCategoryId;
