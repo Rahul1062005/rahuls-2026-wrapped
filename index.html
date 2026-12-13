@@ -18,7 +18,7 @@
       (function () {
         try {
           var saved = localStorage.getItem('wrapped-theme');
-          var palette = localStorage.getItem('wrapped-palette') || 'burgundy';
+          var palette = localStorage.getItem('wrapped-palette-v2') || 'umber';
           var root = document.documentElement;
           if (saved === 'light') {
             root.classList.remove('dark');

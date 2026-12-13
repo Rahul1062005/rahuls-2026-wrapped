@@ -1,6 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { MoveRight } from 'lucide-react';
 import { CATEGORIES, SECTIONS, wrappedData } from '../data/wrappedData';
 import { HeroHeader } from '../components/HeroHeader';
 import { CategoryNav } from '../components/CategoryNav';
@@ -13,6 +13,8 @@ export function HomePage({
   onToggleSection,
   onSetCategorySectionsExpanded,
 }) {
+  const [headingHovered, setHeadingHovered] = useState(false);
+
   const countsByCategory = useMemo(() => {
     const counts = {};
     for (const category of CATEGORIES) {
@@ -61,7 +63,7 @@ export function HomePage({
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Centered Category Heading ("Movies" etc. in the middle) with Pop-out Next Arrow */}
+            {/* Centered Category Heading ("Movies" etc. in the middle) with Unboxed Pop-out Arrow */}
             <div className="mb-10 border-b border-[var(--border-subtle)] pb-7">
               <div className="text-center">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
@@ -72,23 +74,50 @@ export function HomePage({
                   <motion.button
                     type="button"
                     onClick={() => onSelectCategory(nextCategory.id)}
+                    onMouseEnter={() => setHeadingHovered(true)}
+                    onMouseLeave={() => setHeadingHovered(false)}
                     aria-label={`Switch to next category: ${nextCategory.label}`}
-                    title={`Next category: ${nextCategory.label}`}
-                    whileHover={{ scale: 1.06, y: -3 }}
+                    title={`Next: ${nextCategory.label}`}
+                    animate={{
+                      scale: headingHovered ? 1.07 : 1,
+                      y: headingHovered ? -2 : 0,
+                    }}
                     whileTap={{ scale: 0.98 }}
-                    transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-                    className="group inline-flex cursor-pointer items-center gap-3.5 rounded-md border border-transparent px-4 py-1.5 transition-colors duration-200 hover:border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] hover:shadow-[var(--shadow-pop)] focus:outline-none"
+                    transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+                    className="group relative inline-flex cursor-pointer items-center gap-3.5 py-1 focus:outline-none"
                   >
-                    <h2 className="font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                    <h2 className="font-serif text-4xl tracking-tight text-[var(--text-primary)] transition-colors duration-200 group-hover:text-[var(--accent)] sm:text-5xl">
                       {activeCategory.label}
                     </h2>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 group-hover:translate-x-1 group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white sm:h-10 sm:w-10">
-                      <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
-                    </span>
+
+                    <motion.span
+                      animate={{
+                        x: headingHovered ? 8 : 0,
+                        scaleX: headingHovered ? 1.18 : 1,
+                      }}
+                      transition={{ type: 'spring', stiffness: 360, damping: 22 }}
+                      style={{ transformOrigin: 'left center' }}
+                      className="inline-flex items-center text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent)]"
+                    >
+                      <MoveRight className="h-7 w-7 stroke-[1.6] sm:h-8 sm:w-8" />
+                    </motion.span>
+
+                    {/* Bare editorial underline that draws cleanly on hover */}
+                    <motion.span
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{
+                        scaleX: headingHovered ? 1 : 0,
+                        opacity: headingHovered ? 1 : 0,
+                      }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                      style={{ transformOrigin: 'left center' }}
+                      className="absolute right-0 -bottom-0.5 left-0 h-[1.5px] bg-[var(--accent)]"
+                    />
                   </motion.button>
                 </div>
 
-                <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+                <p className="mx-auto mt-2.5 max-w-xl text-sm text-[var(--text-secondary)]">
                   {activeCategory.tagline}
                 </p>
               </div>

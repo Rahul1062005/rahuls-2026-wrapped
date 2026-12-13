@@ -3,11 +3,11 @@ import { useTheme } from '../context/ThemeContext';
 
 /**
  * Subtle cursor-reactive architectural dot-grid canvas behind the page.
- * Dots gently brighten, enlarge, and shift slightly toward the cursor.
+ * Dots gently brighten in the active theme's accent color, enlarge, and pull slightly toward the cursor.
  */
 export function InteractiveBackground() {
   const canvasRef = useRef(null);
-  const { theme } = useTheme();
+  const { theme, palette } = useTheme();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -26,6 +26,9 @@ export function InteractiveBackground() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const mouse = { x: -9999, y: -9999, targetX: -9999, targetY: -9999, active: false };
+
+    const styles = getComputedStyle(document.documentElement);
+    const accentRgb = styles.getPropertyValue('--accent-rgb').trim() || '229, 136, 82';
 
     const resize = () => {
       width = window.innerWidth;
@@ -69,9 +72,8 @@ export function InteractiveBackground() {
       }
 
       const isDark = theme === 'dark';
-      const baseRgb = isDark ? '148, 173, 194' : '90, 82, 72';
-      const activeRgb = isDark ? '56, 189, 248' : '2, 132, 199'; // sky blue interactive accent
-      const baseAlpha = isDark ? 0.16 : 0.14;
+      const baseRgb = isDark ? '185, 174, 165' : '95, 86, 78';
+      const baseAlpha = isDark ? 0.14 : 0.13;
 
       const cols = Math.ceil(width / spacing) + 1;
       const rows = Math.ceil(height / spacing) + 1;
@@ -97,7 +99,6 @@ export function InteractiveBackground() {
               const eased = strength * strength;
               radius = 1.15 + eased * 2.2;
               alpha = baseAlpha + eased * (isDark ? 0.62 : 0.55);
-              // Gentle magnetic pull toward cursor
               drawX = x0 + dx * eased * 0.09;
               drawY = y0 + dy * eased * 0.09;
               useActive = eased > 0.15;
@@ -106,7 +107,7 @@ export function InteractiveBackground() {
 
           ctx.beginPath();
           ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(${useActive ? activeRgb : baseRgb}, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(${useActive ? accentRgb : baseRgb}, ${alpha.toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -124,7 +125,7 @@ export function InteractiveBackground() {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [theme]);
+  }, [theme, palette]);
 
   return (
     <canvas

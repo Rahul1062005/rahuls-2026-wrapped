@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { MoveRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { PosterCard } from './PosterCard';
 
@@ -145,11 +145,11 @@ export function MediaSection({
           )}
         </div>
 
-        {/* Arrow Sign emerging outward */}
+        {/* Unboxed Kinetic Arrow Sign emerging outward */}
         <motion.div
           animate={{
-            x: hovered && !isExpanded ? 10 : 0,
-            scale: hovered ? 1.12 : 1,
+            x: hovered && !isExpanded ? 12 : 0,
+            scale: hovered ? 1.18 : 1,
           }}
           transition={{ type: 'spring', stiffness: 340, damping: 22 }}
           className="relative z-10 shrink-0"
@@ -157,21 +157,10 @@ export function MediaSection({
           <motion.span
             animate={{ rotate: isExpanded ? 90 : 0 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-            className="flex h-11 w-11 items-center justify-center rounded-sm border transition-colors duration-200 sm:h-13 sm:w-13"
-            style={
-              isExpanded || hovered
-                ? {
-                    backgroundColor: tileColor,
-                    borderColor: tileColor,
-                    color: '#0f172a',
-                  }
-                : {
-                    borderColor: tileColor,
-                    color: tileColor,
-                  }
-            }
+            className="inline-flex items-center justify-center p-1"
+            style={{ color: tileColor }}
           >
-            <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
+            <MoveRight className="h-7 w-7 stroke-[1.75] sm:h-8 sm:w-8" />
           </motion.span>
         </motion.div>
       </button>

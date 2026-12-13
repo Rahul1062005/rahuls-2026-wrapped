@@ -1,17 +1,16 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
 export const BG_PALETTES = [
+  { id: 'umber', label: 'Warm Umber', darkSwatch: '#1a1614', lightSwatch: '#f4efe7' },
   { id: 'burgundy', label: 'Velvet Burgundy', darkSwatch: '#22141a', lightSwatch: '#f6eff1' },
-  { id: 'navy', label: 'Midnight Navy', darkSwatch: '#10192b', lightSwatch: '#eef2f7' },
-  { id: 'forest', label: 'Forest Pine', darkSwatch: '#11201c', lightSwatch: '#edf3f0' },
-  { id: 'espresso', label: 'Warm Espresso', darkSwatch: '#1c1614', lightSwatch: '#f4efe6' },
+  { id: 'forest', label: 'Forest Pine', darkSwatch: '#121f1b', lightSwatch: '#edf3f0' },
   { id: 'plum', label: 'Charcoal Plum', darkSwatch: '#1b1626', lightSwatch: '#f2eff7' },
 ];
 
 const ThemeContext = createContext({
   theme: 'dark',
   toggleTheme: () => {},
-  palette: 'burgundy',
+  palette: 'umber',
   setPalette: () => {},
 });
 
@@ -27,10 +26,10 @@ export function ThemeProvider({ children }) {
 
   const [palette, setPalette] = useState(() => {
     try {
-      const saved = localStorage.getItem('wrapped-palette');
-      return BG_PALETTES.some((p) => p.id === saved) ? saved : 'burgundy';
+      const saved = localStorage.getItem('wrapped-palette-v2');
+      return BG_PALETTES.some((p) => p.id === saved) ? saved : 'umber';
     } catch {
-      return 'burgundy';
+      return 'umber';
     }
   });
 
@@ -51,7 +50,7 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-palette', palette);
     try {
-      localStorage.setItem('wrapped-palette', palette);
+      localStorage.setItem('wrapped-palette-v2', palette);
     } catch {
       // ignore storage restrictions
     }
