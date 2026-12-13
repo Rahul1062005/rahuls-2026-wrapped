@@ -184,9 +184,9 @@ export function MediaSection({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
+            className="-mx-4 overflow-hidden px-4"
           >
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-7 pb-4 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pt-8 sm:pb-6 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-7 pb-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pt-8 sm:pb-10 md:grid-cols-4 lg:grid-cols-5">
               {items.map((item, idx) => (
                 <PosterCard key={item.id} item={item} index={idx} />
               ))}
