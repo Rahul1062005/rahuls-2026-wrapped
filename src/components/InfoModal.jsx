@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Ban, BookOpen, Clapperboard, Moon, Sparkles, Sun, X } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { BG_PALETTES, useTheme } from '../context/ThemeContext';
 
 const SECTION_RULES = [
   {
@@ -43,7 +43,7 @@ const SECTION_RULES = [
 ];
 
 export function InfoModal({ isOpen, onClose }) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, palette, setPalette } = useTheme();
   const isDark = theme === 'dark';
 
   useEffect(() => {
@@ -149,6 +149,35 @@ export function InfoModal({ isOpen, onClose }) {
                     <Sun className="h-3.5 w-3.5" />
                     <span>Light Mode</span>
                   </button>
+                </div>
+
+                {/* Background Color Switcher */}
+                <p className="mt-5 mb-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Background Color
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  {BG_PALETTES.map((opt) => {
+                    const selected = palette === opt.id;
+                    const swatch = isDark ? opt.darkSwatch : opt.lightSwatch;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setPalette(opt.id)}
+                        className={`flex cursor-pointer items-center gap-2.5 rounded-sm border px-3 py-2 text-left text-xs font-medium transition-all ${
+                          selected
+                            ? 'border-[var(--accent)] bg-[var(--bg-surface)] text-[var(--text-primary)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/50 text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                        }`}
+                      >
+                        <span
+                          className="h-4 w-4 shrink-0 rounded-sm border border-white/20"
+                          style={{ backgroundColor: swatch }}
+                        />
+                        <span className="truncate">{opt.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

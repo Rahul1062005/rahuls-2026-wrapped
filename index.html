@@ -18,12 +18,14 @@
       (function () {
         try {
           var saved = localStorage.getItem('wrapped-theme');
+          var palette = localStorage.getItem('wrapped-palette') || 'navy';
           var root = document.documentElement;
           if (saved === 'light') {
             root.classList.remove('dark');
           } else {
             root.classList.add('dark');
           }
+          root.setAttribute('data-palette', palette);
         } catch (e) {}
       })();
     </script>
