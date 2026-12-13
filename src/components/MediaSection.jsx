@@ -7,8 +7,6 @@ export function MediaSection({
   title,
   subtitle,
   items,
-  accent,
-  badgeBg,
   isExpanded,
   onToggle,
   sectionIndex = 0,
@@ -20,66 +18,58 @@ export function MediaSection({
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.42,
+        duration: 0.38,
         delay: sectionIndex * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="border-t border-[var(--border-subtle)] first:border-t-0"
+      className="mb-5"
     >
-      <button
+      <motion.button
         type="button"
         onClick={onToggle}
         aria-expanded={isExpanded}
-        className="group flex w-full cursor-pointer items-center justify-between gap-4 py-7 text-left transition-colors sm:py-9 focus:outline-none"
+        whileHover={{ y: -5, scale: 1.015 }}
+        whileTap={{ scale: 0.995 }}
+        transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+        className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-6 text-left transition-colors duration-200 hover:border-[var(--accent)] hover:bg-[var(--bg-surface-hover)] hover:shadow-[var(--shadow-pop)] sm:px-8 sm:py-8 focus:outline-none"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-3">
-            <span
-              className="text-xs font-semibold tabular-nums tracking-[0.18em]"
-              style={{ color: accent }}
-            >
+            <span className="text-xs font-semibold tabular-nums tracking-[0.2em] text-[var(--accent)]">
               0{sectionIndex + 1}
             </span>
-            <span
-              className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] tabular-nums"
-              style={{ backgroundColor: badgeBg, color: accent }}
-            >
+            <span className="border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-muted)] tabular-nums rounded-sm">
               {items.length} {items.length === 1 ? 'Title' : 'Titles'}
             </span>
           </div>
 
-          <motion.h2
-            whileHover={{ x: 6 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-            className="mt-2 font-title text-3xl font-bold tracking-[-0.02em] text-[var(--text-primary)] transition-colors sm:text-5xl md:text-[52px]"
-          >
+          <h2 className="mt-2 font-title text-2xl font-bold tracking-[-0.02em] text-[var(--text-primary)] transition-transform duration-200 group-hover:translate-x-1 sm:text-4xl md:text-[44px]">
             {title}
-          </motion.h2>
+          </h2>
 
           {subtitle && (
-            <p className="mt-2 text-sm text-[var(--text-secondary)] sm:text-base">
+            <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
               {subtitle}
             </p>
           )}
         </div>
 
-        {/* Animated Arrow Sign */}
+        {/* Architectural Arrow Sign */}
         <motion.span
           animate={{ rotate: isExpanded ? 90 : 0 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--border-strong)] sm:h-14 sm:w-14"
-          style={
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md border transition-colors duration-200 sm:h-12 sm:w-12 ${
             isExpanded
-              ? { backgroundColor: accent, borderColor: accent, color: '#ffffff' }
-              : undefined
-          }
+              ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-primary)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]'
+          }`}
         >
-          <ArrowRight className="h-5 w-5 sm:h-6 sm:w-6" />
+          <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </motion.span>
-      </button>
+      </motion.button>
 
       <AnimatePresence initial={false}>
         {isExpanded && (
@@ -88,18 +78,12 @@ export function MediaSection({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-2 pb-10 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pb-12 md:grid-cols-4 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 pt-7 pb-6 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 sm:pt-8 sm:pb-8 md:grid-cols-4 lg:grid-cols-5">
               {items.map((item, idx) => (
-                <PosterCard
-                  key={item.id}
-                  item={item}
-                  accent={accent}
-                  badgeBg={badgeBg}
-                  index={idx}
-                />
+                <PosterCard key={item.id} item={item} index={idx} />
               ))}
             </div>
           </motion.div>

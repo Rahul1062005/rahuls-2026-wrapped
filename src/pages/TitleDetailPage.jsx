@@ -52,7 +52,7 @@ export function TitleDetailPage({ onSelectCategory }) {
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium transition-colors hover:border-[var(--border-strong)]"
+          className="mt-6 inline-flex items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium transition-colors hover:border-[var(--border-strong)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to 2026 Wrapped</span>
@@ -72,23 +72,14 @@ export function TitleDetailPage({ onSelectCategory }) {
   );
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
-      {/* Ambient Category Color Wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full blur-3xl"
-        style={{
-          background: `radial-gradient(circle, ${categoryMeta.glow} 0%, transparent 70%)`,
-        }}
-      />
-
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
       {/* Sticky Top Bar */}
       <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:text-sm"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] sm:text-sm"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to {categoryMeta.label}</span>
@@ -104,16 +95,16 @@ export function TitleDetailPage({ onSelectCategory }) {
       </header>
 
       {/* Main Detail Content */}
-      <main className="relative mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 gap-10 lg:grid-cols-[300px_1fr] lg:gap-12"
         >
           {/* Left Column: Poster */}
           <div className="mx-auto w-60 sm:w-72 lg:w-full">
-            <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl">
+            <div className="overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-lg">
               <div className="aspect-[2/3] w-full">
                 {hasPoster ? (
                   <img
@@ -123,20 +114,9 @@ export function TitleDetailPage({ onSelectCategory }) {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div
-                    className="flex h-full w-full flex-col justify-between p-6"
-                    style={{
-                      background: `radial-gradient(circle at top right, ${categoryMeta.badgeBg}, transparent 70%)`,
-                    }}
-                  >
+                  <div className="flex h-full w-full flex-col justify-between p-6">
                     <div className="flex items-center justify-between">
-                      <span
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl"
-                        style={{
-                          backgroundColor: categoryMeta.badgeBg,
-                          color: categoryMeta.accent,
-                        }}
-                      >
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[var(--accent-soft)] text-[var(--accent)]">
                         <Film className="h-4 w-4" />
                       </span>
                       <span className="text-xs font-medium tabular-nums text-[var(--text-muted)]">
@@ -145,10 +125,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                     </div>
 
                     <div className="my-auto border-y border-[var(--border-subtle)] py-5">
-                      <p
-                        className="text-[11px] font-semibold uppercase tracking-[0.2em]"
-                        style={{ color: categoryMeta.accent }}
-                      >
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
                         {item.category}
                       </p>
                       <p className="mt-2 font-title text-2xl font-bold leading-tight text-[var(--text-primary)]">
@@ -167,19 +144,12 @@ export function TitleDetailPage({ onSelectCategory }) {
 
           {/* Right Column: Info, Synopsis, Cast, Trailer Window */}
           <div className="space-y-10">
-            {/* Title & Metadata */}
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]"
-                  style={{
-                    backgroundColor: categoryMeta.badgeBg,
-                    color: categoryMeta.accent,
-                  }}
-                >
+                <span className="inline-flex items-center rounded-sm bg-[var(--accent-soft)] px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
                   {item.category}
                 </span>
-                <span className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                <span className="inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
                   {sectionMeta.title}
                 </span>
               </div>
@@ -215,7 +185,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                   {item.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]"
+                      className="rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]"
                     >
                       {tag}
                     </span>
@@ -238,7 +208,7 @@ export function TitleDetailPage({ onSelectCategory }) {
             {Array.isArray(item.cast) && item.cast.length > 0 && (
               <section className="border-t border-[var(--border-subtle)] pt-8">
                 <div className="mb-4 flex items-center gap-2">
-                  <Users className="h-4 w-4" style={{ color: categoryMeta.accent }} />
+                  <Users className="h-4 w-4 text-[var(--accent)]" />
                   <h2 className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)]">
                     Cast &amp; Credits
                   </h2>
@@ -248,15 +218,9 @@ export function TitleDetailPage({ onSelectCategory }) {
                   {item.cast.map((member, index) => (
                     <div
                       key={`${member.name}-${index}`}
-                      className="flex items-center gap-3.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-colors hover:border-[var(--border-strong)]"
+                      className="flex items-center gap-3.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5 transition-colors hover:border-[var(--border-strong)]"
                     >
-                      <div
-                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
-                        style={{
-                          backgroundColor: categoryMeta.badgeBg,
-                          color: categoryMeta.accent,
-                        }}
-                      >
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)]">
                         {getInitials(member.name)}
                       </div>
                       <div className="min-w-0">
@@ -282,7 +246,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                   </h2>
                   <p className="mt-1 text-sm text-[var(--text-secondary)]">
                     {watchUrl
-                      ? 'Click play to launch the theater player.'
+                      ? 'Click play to watch the trailer in a theater dialog.'
                       : 'Add a YouTube link in wrappedData.js to enable trailer playback.'}
                   </p>
                 </div>
@@ -292,7 +256,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                     href={watchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                   >
                     <span>Open on YouTube</span>
                     <ExternalLink className="h-3.5 w-3.5" />
@@ -304,7 +268,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                 type="button"
                 onClick={() => setTrailerOpen(true)}
                 aria-label={`Play ${item.title} trailer`}
-                className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#171c31] text-left shadow-lg transition-all duration-300 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2"
+                className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-md border border-[var(--border-subtle)] bg-[#11171c] text-left shadow-lg transition-all duration-200 hover:border-[var(--accent)] focus:outline-none"
               >
                 {hasThumb ? (
                   <img
@@ -314,27 +278,21 @@ export function TitleDetailPage({ onSelectCategory }) {
                     className="h-full w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-[1.03] group-hover:opacity-95"
                   />
                 ) : (
-                  <div
-                    className="h-full w-full"
-                    style={{
-                      background: `radial-gradient(circle at 30% 30%, ${categoryMeta.glow}, #171c31 72%)`,
-                    }}
-                  />
+                  <div className="h-full w-full bg-[#19232b]" />
                 )}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-black/15" />
 
                 {/* YouTube Play Button */}
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-                  <div className="relative flex h-16 w-20 items-center justify-center rounded-2xl bg-[#ff0000] text-white shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-18 sm:w-24">
+                  <div className="flex h-16 w-20 items-center justify-center rounded-xl bg-[#ff0000] text-white shadow-xl transition-transform duration-200 group-hover:scale-110 sm:h-18 sm:w-24">
                     <Play className="ml-1 h-7 w-7 fill-white sm:h-8 sm:w-8" />
                   </div>
-                  <span className="rounded-full bg-black/60 px-3.5 py-1 text-xs font-medium text-white/90 backdrop-blur-sm">
+                  <span className="rounded-sm bg-black/65 px-3 py-1 text-xs font-medium text-white/90">
                     {watchUrl ? 'Watch Trailer' : 'Trailer Preview'}
                   </span>
                 </div>
 
-                {/* Bottom info strip */}
                 <div className="absolute right-4 bottom-3.5 left-4 flex items-center justify-between text-xs text-white/75">
                   <span className="truncate font-medium">{item.title} · Trailer</span>
                   <span className="hidden sm:inline">YouTube</span>
@@ -353,8 +311,7 @@ export function TitleDetailPage({ onSelectCategory }) {
               </h2>
               <Link
                 to="/"
-                className="text-xs font-medium uppercase tracking-[0.15em] transition-colors hover:underline"
-                style={{ color: categoryMeta.accent }}
+                className="text-xs font-medium uppercase tracking-[0.15em] text-[var(--accent)] hover:underline"
               >
                 View All
               </Link>
@@ -362,13 +319,7 @@ export function TitleDetailPage({ onSelectCategory }) {
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 md:grid-cols-4">
               {siblingItems.slice(0, 4).map((sibling, idx) => (
-                <PosterCard
-                  key={sibling.id}
-                  item={sibling}
-                  accent={categoryMeta.accent}
-                  badgeBg={categoryMeta.badgeBg}
-                  index={idx}
-                />
+                <PosterCard key={sibling.id} item={sibling} index={idx} />
               ))}
             </div>
           </section>
@@ -381,7 +332,6 @@ export function TitleDetailPage({ onSelectCategory }) {
         onClose={() => setTrailerOpen(false)}
         title={item.title}
         trailerUrl={item.trailerUrl}
-        accent={categoryMeta.accent}
       />
     </div>
   );

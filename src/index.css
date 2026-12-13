@@ -7,36 +7,41 @@
 }
 
 :root {
-  --bg-canvas: #f7f4ee;
-  --bg-surface: #ffffff;
-  --bg-surface-muted: #efeae0;
-  --bg-nav: rgba(247, 244, 238, 0.86);
-  --text-primary: #151519;
-  --text-secondary: #4e4c47;
-  --text-muted: #7c7870;
-  --border-subtle: rgba(21, 21, 25, 0.11);
-  --border-strong: rgba(21, 21, 25, 0.24);
-  --pill-active-bg: #151519;
-  --pill-active-text: #f7f4ee;
-  --scrollbar-thumb: #d1cbc0;
-  --scrollbar-thumb-hover: #b5aea0;
+  /* Light Mode: Warm Archival Paper */
+  --bg-canvas: #f4efe6;
+  --bg-surface: #fbf8f2;
+  --bg-surface-hover: #ffffff;
+  --bg-surface-muted: #e8e0d2;
+  --bg-nav: rgba(244, 239, 230, 0.92);
+  --text-primary: #1c1b18;
+  --text-secondary: #4c4942;
+  --text-muted: #78736a;
+  --accent: #b84424;
+  --accent-soft: rgba(184, 68, 36, 0.1);
+  --border-subtle: rgba(28, 27, 24, 0.13);
+  --border-strong: rgba(28, 27, 24, 0.34);
+  --shadow-pop: 0 18px 36px -14px rgba(28, 27, 24, 0.16);
+  --scrollbar-thumb: #cfc6b6;
+  --scrollbar-thumb-hover: #b3a896;
 }
 
 html.dark {
-  /* Rich twilight indigo-slate dark mode instead of flat black */
-  --bg-canvas: #14182b;
-  --bg-surface: #1c223b;
-  --bg-surface-muted: #242b4a;
-  --bg-nav: rgba(20, 24, 43, 0.85);
-  --text-primary: #f4f3ef;
-  --text-secondary: #c1c5dc;
-  --text-muted: #8b91b2;
-  --border-subtle: rgba(186, 198, 255, 0.13);
-  --border-strong: rgba(186, 198, 255, 0.28);
-  --pill-active-bg: #f4f3ef;
-  --pill-active-text: #14182b;
-  --scrollbar-thumb: #313a61;
-  --scrollbar-thumb-hover: #465285;
+  /* Dark Mode: Deep Prussian Petrol-Slate (rich colored dark, not black) */
+  --bg-canvas: #161f26;
+  --bg-surface: #1e2932;
+  --bg-surface-hover: #25333e;
+  --bg-surface-muted: #283642;
+  --bg-nav: rgba(22, 31, 38, 0.92);
+  --text-primary: #efe8dc;
+  --text-secondary: #b9c2c9;
+  --text-muted: #82909b;
+  --accent: #e06d44;
+  --accent-soft: rgba(224, 109, 68, 0.14);
+  --border-subtle: rgba(239, 232, 220, 0.12);
+  --border-strong: rgba(239, 232, 220, 0.32);
+  --shadow-pop: 0 22px 44px -16px rgba(7, 12, 16, 0.55);
+  --scrollbar-thumb: #31414d;
+  --scrollbar-thumb-hover: #445968;
 }
 
 @layer base {
@@ -63,7 +68,7 @@ html.dark {
 
   ::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
-    border-radius: 9999px;
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {

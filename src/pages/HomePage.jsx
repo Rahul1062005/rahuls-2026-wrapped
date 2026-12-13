@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CATEGORIES, SECTIONS, wrappedData } from '../data/wrappedData';
 import { HeroHeader } from '../components/HeroHeader';
@@ -13,8 +12,6 @@ export function HomePage({
   onToggleSection,
   onSetCategorySectionsExpanded,
 }) {
-  const navigate = useNavigate();
-
   const countsByCategory = useMemo(() => {
     const counts = {};
     for (const category of CATEGORIES) {
@@ -26,11 +23,6 @@ export function HomePage({
     }
     return counts;
   }, []);
-
-  const totalTitles = useMemo(
-    () => Object.values(countsByCategory).reduce((sum, n) => sum + n, 0),
-    [countsByCategory]
-  );
 
   const activeCategory = CATEGORIES.find((c) => c.id === activeCategoryId) || CATEGORIES[0];
   const categoryData = wrappedData[activeCategory.id] || {};
@@ -45,20 +37,9 @@ export function HomePage({
       (section) => Boolean(expandedSections[`${activeCategory.id}:${section.key}`])
     );
 
-  const handleSurprisePick = () => {
-    const pool = SECTIONS.flatMap((section) => categoryData[section.key] || []);
-    if (pool.length === 0) return;
-    const randomItem = pool[Math.floor(Math.random() * pool.length)];
-    navigate(`/title/${randomItem.id}`);
-  };
-
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
-      <HeroHeader
-        activeCategory={activeCategory}
-        onSurprisePick={handleSurprisePick}
-        totalTitles={totalTitles}
-      />
+      <HeroHeader />
 
       <CategoryNav
         categories={CATEGORIES}
@@ -67,45 +48,43 @@ export function HomePage({
         countsByCategory={countsByCategory}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mb-2 flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p
-                  className="text-[11px] font-semibold uppercase tracking-[0.2em]"
-                  style={{ color: activeCategory.accent }}
-                >
-                  Category
-                </p>
-                <h2 className="mt-1 font-serif text-3xl text-[var(--text-primary)] sm:text-4xl">
-                  {activeCategory.label}
-                </h2>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  {activeCategory.tagline}
-                </p>
-              </div>
+            {/* Centered Category Heading */}
+            <div className="mb-10 text-center">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--accent)]">
+                Category
+              </p>
+              <h2 className="mt-1.5 font-serif text-4xl tracking-tight text-[var(--text-primary)] sm:text-5xl">
+                {activeCategory.label}
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--text-secondary)]">
+                {activeCategory.tagline}
+              </p>
 
               {visibleSections.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    onSetCategorySectionsExpanded(
-                      activeCategory.id,
-                      visibleSections.map((s) => s.key),
-                      !allExpanded
-                    )
-                  }
-                  className="w-fit cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-                >
-                  {allExpanded ? 'Collapse All' : 'Expand All'}
-                </button>
+                <div className="mt-5 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onSetCategorySectionsExpanded(
+                        activeCategory.id,
+                        visibleSections.map((s) => s.key),
+                        !allExpanded
+                      )
+                    }
+                    className="cursor-pointer rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                  >
+                    {allExpanded ? 'Collapse All Sections' : 'Expand All Sections'}
+                  </button>
+                </div>
               )}
             </div>
 
@@ -119,8 +98,6 @@ export function HomePage({
                       title={section.title}
                       subtitle={section.subtitle}
                       items={categoryData[section.key] || []}
-                      accent={activeCategory.accent}
-                      badgeBg={activeCategory.badgeBg}
                       isExpanded={Boolean(expandedSections[key])}
                       onToggle={() => onToggleSection(activeCategory.id, section.key)}
                       sectionIndex={idx}

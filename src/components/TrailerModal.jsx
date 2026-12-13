@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ExternalLink, X } from 'lucide-react';
 import { getYouTubeEmbedUrl, getYouTubeWatchUrl } from '../utils/youtube';
 
-export function TrailerModal({ isOpen, onClose, title, trailerUrl, accent }) {
+export function TrailerModal({ isOpen, onClose, title, trailerUrl }) {
   const embedUrl = getYouTubeEmbedUrl(trailerUrl);
   const watchUrl = getYouTubeWatchUrl(trailerUrl);
 
@@ -38,35 +38,29 @@ export function TrailerModal({ isOpen, onClose, title, trailerUrl, accent }) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs sm:p-6"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 12 }}
+            initial={{ opacity: 0, scale: 0.96, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 8 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#171c31] text-white shadow-2xl"
+            className="w-full max-w-4xl overflow-hidden rounded-md border border-white/15 bg-[#1b232a] text-white shadow-2xl"
           >
             {/* Dialog Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 sm:px-6">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span
-                  className="h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: accent || '#ef4444' }}
-                />
-                <h3 className="truncate text-sm font-medium text-white/90 sm:text-base">
-                  {title} — Official Trailer
-                </h3>
-              </div>
+              <h3 className="truncate font-title text-sm font-bold text-white/95 sm:text-base">
+                {title} — Official Trailer
+              </h3>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5">
                 {watchUrl && (
                   <a
                     href={watchUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-white/75 transition-colors hover:border-white/35 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/15 px-3 py-1 text-xs font-medium text-white/80 transition-colors hover:border-white/35 hover:text-white"
                   >
                     <span>Open on YouTube</span>
                     <ExternalLink className="h-3 w-3" />
@@ -77,7 +71,7 @@ export function TrailerModal({ isOpen, onClose, title, trailerUrl, accent }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close trailer dialog"
-                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/5 text-white/80 transition-colors hover:bg-white/15 hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -96,12 +90,12 @@ export function TrailerModal({ isOpen, onClose, title, trailerUrl, accent }) {
                 />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center">
-                  <p className="font-serif text-2xl text-white/85">
+                  <p className="font-serif text-2xl text-white/90">
                     No YouTube trailer linked yet
                   </p>
-                  <p className="max-w-md text-sm text-white/55">
-                    Add a YouTube URL to <code className="text-white/80">trailerUrl</code> for
-                    this title in <code className="text-white/80">src/data/wrappedData.js</code>{' '}
+                  <p className="max-w-md text-sm text-white/60">
+                    Add a YouTube URL to <code className="text-white/85">trailerUrl</code> for
+                    this title in <code className="text-white/85">src/data/wrappedData.js</code>{' '}
                     to play it here.
                   </p>
                 </div>

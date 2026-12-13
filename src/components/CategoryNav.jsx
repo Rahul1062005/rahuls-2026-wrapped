@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ThemeToggle } from './ThemeToggle';
 
 export function CategoryNav({ categories, activeCategoryId, onSelectCategory, countsByCategory }) {
   return (
@@ -8,11 +7,11 @@ export function CategoryNav({ categories, activeCategoryId, onSelectCategory, co
       aria-label="Media Categories"
       className="sticky top-0 z-30 border-y border-[var(--border-subtle)] bg-[var(--bg-nav)] backdrop-blur-md transition-colors duration-300"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div
           role="tablist"
           aria-label="Categories"
-          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5"
+          className="no-scrollbar flex items-center justify-start gap-6 overflow-x-auto sm:justify-center sm:gap-9"
         >
           {categories.map((category) => {
             const isActive = category.id === activeCategoryId;
@@ -25,40 +24,29 @@ export function CategoryNav({ categories, activeCategoryId, onSelectCategory, co
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => onSelectCategory(category.id)}
-                className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus:outline-none ${
+                className={`relative shrink-0 cursor-pointer py-3.5 text-sm font-medium transition-colors duration-200 focus:outline-none ${
                   isActive
-                    ? 'text-[var(--pill-active-text)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
                 }`}
               >
+                <span className="inline-flex items-baseline gap-1.5">
+                  <span className={isActive ? 'font-semibold' : ''}>{category.label}</span>
+                  <span className="text-[11px] tabular-nums text-[var(--text-muted)]">
+                    {count}
+                  </span>
+                </span>
+
                 {isActive && (
                   <motion.span
-                    layoutId="activeCategoryPill"
+                    layoutId="categoryUnderline"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full"
-                    style={{ backgroundColor: category.accent }}
+                    className="absolute right-0 bottom-0 left-0 h-[2px] bg-[var(--accent)]"
                   />
                 )}
-                <span className="relative z-10 text-inherit" style={isActive ? { color: '#ffffff' } : undefined}>
-                  {category.label}
-                </span>
-                <span
-                  className="relative z-10 text-[11px] tabular-nums"
-                  style={
-                    isActive
-                      ? { color: 'rgba(255, 255, 255, 0.8)' }
-                      : { color: 'var(--text-muted)' }
-                  }
-                >
-                  {count}
-                </span>
               </button>
             );
           })}
-        </div>
-
-        <div className="hidden shrink-0 sm:block">
-          <ThemeToggle compact />
         </div>
       </div>
     </nav>
