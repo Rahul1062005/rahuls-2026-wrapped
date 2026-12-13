@@ -125,7 +125,7 @@ export function HomePage({
       <footer className="border-t border-[var(--border-subtle)] py-8">
         <div className="flex w-full flex-col items-start justify-between gap-2 px-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:px-12 lg:px-16">
           <span>Rahul&apos;s 2026 Wrapped</span>
-          <span>Movies · Series · K-Dramas · Anime · Games</span>
+          <span>Movies · Series · Anime · Games</span>
         </div>
       </footer>
     </div>

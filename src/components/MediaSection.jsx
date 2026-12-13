@@ -135,6 +135,30 @@ export function MediaSection({
               {section.subtitle}
             </motion.p>
           )}
+
+          {/* Mini Title Preview Strip inside the tile */}
+          <motion.div
+            animate={{ x: hovered ? 10 : 0 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+            className="mt-3.5 flex flex-wrap items-center gap-1.5"
+          >
+            {items.slice(0, 3).map((item) => (
+              <span
+                key={item.id}
+                className="rounded-sm bg-[var(--bg-canvas)]/70 px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] backdrop-blur-xs"
+              >
+                {item.title}
+              </span>
+            ))}
+            {items.length > 3 && (
+              <span
+                className="px-1 text-[11px] font-semibold"
+                style={{ color: tileColor }}
+              >
+                +{items.length - 3} more
+              </span>
+            )}
+          </motion.div>
         </div>
 
         {/* Arrow Sign emerging outward */}

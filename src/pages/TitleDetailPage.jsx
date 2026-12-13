@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { findItemById, wrappedData } from '../data/wrappedData';
 import { getYouTubeThumbnailUrl, getYouTubeWatchUrl } from '../utils/youtube';
-import { ThemeToggle } from '../components/ThemeToggle';
 import { TrailerModal } from '../components/TrailerModal';
 import { PosterCard } from '../components/PosterCard';
 
@@ -86,10 +85,9 @@ export function TitleDetailPage({ onSelectCategory }) {
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-xs font-medium text-[var(--text-muted)] sm:inline">
+            <span className="text-xs font-medium text-[var(--text-muted)]">
               Rahul&apos;s 2026 Wrapped
             </span>
-            <ThemeToggle compact />
           </div>
         </div>
       </header>

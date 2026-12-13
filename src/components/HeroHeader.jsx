@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Info } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
+import { Settings } from 'lucide-react';
 import { InfoModal } from './InfoModal';
 
 export function HeroHeader() {
-  const [infoOpen, setInfoOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   return (
     <>
@@ -16,19 +15,15 @@ export function HeroHeader() {
             Rahul · 2026 Archive
           </span>
 
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setInfoOpen(true)}
-              aria-label="About and rules"
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-200 hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] focus:outline-none"
-            >
-              <Info className="h-3.5 w-3.5 text-[var(--accent)]" />
-              <span>Rules &amp; Info</span>
-            </button>
-
-            <ThemeToggle />
-          </div>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Open settings, theme mode, and rules"
+            title="Settings & Rules"
+            className="group inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] focus:outline-none"
+          >
+            <Settings className="h-4 w-4 transition-transform duration-500 group-hover:rotate-90" />
+          </button>
         </div>
 
         <motion.div
@@ -43,14 +38,14 @@ export function HeroHeader() {
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-[17px]">
-            A personal year in review across Movies, Series, K-Dramas, Anime, and Games—built
-            to capture standout 2026 releases, older discoveries, and the biggest misses of
-            the year.
+            A personal year in review across Movies, Series, Anime, and Games—built to
+            capture standout 2026 releases, older discoveries, and the biggest misses of the
+            year.
           </p>
         </motion.div>
       </header>
 
-      <InfoModal isOpen={infoOpen} onClose={() => setInfoOpen(false)} />
+      <InfoModal isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </>
   );
 }

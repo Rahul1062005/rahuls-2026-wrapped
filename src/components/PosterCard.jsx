@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Clapperboard, Film, Gamepad2, Sparkles, Tv } from 'lucide-react';
+import { ArrowUpRight, Clapperboard, Film, Gamepad2, Tv } from 'lucide-react';
 
 const CATEGORY_ICONS = {
   Movies: Film,
   Series: Tv,
-  'K-Dramas': Sparkles,
   Anime: Clapperboard,
   Games: Gamepad2,
 };
