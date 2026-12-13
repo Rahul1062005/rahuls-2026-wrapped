@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Instrument Serif", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-title: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
@@ -13,8 +14,8 @@
   --text-primary: #151519;
   --text-secondary: #4e4c47;
   --text-muted: #7c7870;
-  --border-subtle: rgba(21, 21, 25, 0.1);
-  --border-strong: rgba(21, 21, 25, 0.22);
+  --border-subtle: rgba(21, 21, 25, 0.11);
+  --border-strong: rgba(21, 21, 25, 0.24);
   --pill-active-bg: #151519;
   --pill-active-text: #f7f4ee;
   --scrollbar-thumb: #d1cbc0;
@@ -22,19 +23,20 @@
 }
 
 html.dark {
-  --bg-canvas: #0c0d12;
-  --bg-surface: #14161f;
-  --bg-surface-muted: #1b1e2a;
-  --bg-nav: rgba(12, 13, 18, 0.84);
-  --text-primary: #f4f2ec;
-  --text-secondary: #b0aea6;
-  --text-muted: #7b7972;
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --pill-active-bg: #f4f2ec;
-  --pill-active-text: #0c0d12;
-  --scrollbar-thumb: #2b2e3b;
-  --scrollbar-thumb-hover: #424658;
+  /* Rich twilight indigo-slate dark mode instead of flat black */
+  --bg-canvas: #14182b;
+  --bg-surface: #1c223b;
+  --bg-surface-muted: #242b4a;
+  --bg-nav: rgba(20, 24, 43, 0.85);
+  --text-primary: #f4f3ef;
+  --text-secondary: #c1c5dc;
+  --text-muted: #8b91b2;
+  --border-subtle: rgba(186, 198, 255, 0.13);
+  --border-strong: rgba(186, 198, 255, 0.28);
+  --pill-active-bg: #f4f3ef;
+  --pill-active-text: #14182b;
+  --scrollbar-thumb: #313a61;
+  --scrollbar-thumb-hover: #465285;
 }
 
 @layer base {
@@ -70,6 +72,10 @@ html.dark {
 }
 
 @layer utilities {
+  .font-title {
+    font-family: var(--font-title);
+  }
+
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }

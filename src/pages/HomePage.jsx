@@ -6,7 +6,13 @@ import { HeroHeader } from '../components/HeroHeader';
 import { CategoryNav } from '../components/CategoryNav';
 import { MediaSection } from '../components/MediaSection';
 
-export function HomePage({ activeCategoryId, onSelectCategory }) {
+export function HomePage({
+  activeCategoryId,
+  onSelectCategory,
+  expandedSections,
+  onToggleSection,
+  onSetCategorySectionsExpanded,
+}) {
   const navigate = useNavigate();
 
   const countsByCategory = useMemo(() => {
@@ -29,9 +35,15 @@ export function HomePage({ activeCategoryId, onSelectCategory }) {
   const activeCategory = CATEGORIES.find((c) => c.id === activeCategoryId) || CATEGORIES[0];
   const categoryData = wrappedData[activeCategory.id] || {};
 
-  const hasAnyItemsInCategory = SECTIONS.some(
+  const visibleSections = SECTIONS.filter(
     (section) => (categoryData[section.key]?.length || 0) > 0
   );
+
+  const allExpanded =
+    visibleSections.length > 0 &&
+    visibleSections.every(
+      (section) => Boolean(expandedSections[`${activeCategory.id}:${section.key}`])
+    );
 
   const handleSurprisePick = () => {
     const pool = SECTIONS.flatMap((section) => categoryData[section.key] || []);
@@ -64,7 +76,7 @@ export function HomePage({ activeCategoryId, onSelectCategory }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="mb-4 flex flex-col gap-1 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mb-2 flex flex-col gap-3 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p
                   className="text-[11px] font-semibold uppercase tracking-[0.2em]"
@@ -75,22 +87,46 @@ export function HomePage({ activeCategoryId, onSelectCategory }) {
                 <h2 className="mt-1 font-serif text-3xl text-[var(--text-primary)] sm:text-4xl">
                   {activeCategory.label}
                 </h2>
+                <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                  {activeCategory.tagline}
+                </p>
               </div>
-              <p className="text-sm text-[var(--text-secondary)]">{activeCategory.tagline}</p>
+
+              {visibleSections.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSetCategorySectionsExpanded(
+                      activeCategory.id,
+                      visibleSections.map((s) => s.key),
+                      !allExpanded
+                    )
+                  }
+                  className="w-fit cursor-pointer rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                >
+                  {allExpanded ? 'Collapse All' : 'Expand All'}
+                </button>
+              )}
             </div>
 
-            {hasAnyItemsInCategory ? (
+            {visibleSections.length > 0 ? (
               <div>
-                {SECTIONS.map((section) => (
-                  <MediaSection
-                    key={section.key}
-                    title={section.title}
-                    subtitle={section.subtitle}
-                    items={categoryData[section.key] || []}
-                    accent={activeCategory.accent}
-                    badgeBg={activeCategory.badgeBg}
-                  />
-                ))}
+                {visibleSections.map((section, idx) => {
+                  const key = `${activeCategory.id}:${section.key}`;
+                  return (
+                    <MediaSection
+                      key={section.key}
+                      title={section.title}
+                      subtitle={section.subtitle}
+                      items={categoryData[section.key] || []}
+                      accent={activeCategory.accent}
+                      badgeBg={activeCategory.badgeBg}
+                      isExpanded={Boolean(expandedSections[key])}
+                      onToggle={() => onToggleSection(activeCategory.id, section.key)}
+                      sectionIndex={idx}
+                    />
+                  );
+                })}
               </div>
             ) : (
               <div className="py-20 text-center">

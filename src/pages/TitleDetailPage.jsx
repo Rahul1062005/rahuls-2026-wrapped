@@ -151,7 +151,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                       >
                         {item.category}
                       </p>
-                      <p className="mt-2 font-serif text-3xl leading-tight text-[var(--text-primary)]">
+                      <p className="mt-2 font-title text-2xl font-bold leading-tight text-[var(--text-primary)]">
                         {item.title}
                       </p>
                     </div>
@@ -184,7 +184,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                 </span>
               </div>
 
-              <h1 className="mt-4 font-serif text-4xl leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-5xl md:text-6xl">
+              <h1 className="mt-4 font-title text-3xl font-extrabold leading-[1.06] tracking-[-0.02em] text-[var(--text-primary)] sm:text-5xl md:text-[54px]">
                 {item.title}
               </h1>
 
@@ -304,7 +304,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                 type="button"
                 onClick={() => setTrailerOpen(true)}
                 aria-label={`Play ${item.title} trailer`}
-                className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#0f1015] text-left shadow-lg transition-all duration-300 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2"
+                className="group relative aspect-video w-full cursor-pointer overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[#171c31] text-left shadow-lg transition-all duration-300 hover:border-[var(--border-strong)] focus:outline-none focus-visible:ring-2"
               >
                 {hasThumb ? (
                   <img
@@ -317,7 +317,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                   <div
                     className="h-full w-full"
                     style={{
-                      background: `radial-gradient(circle at 30% 30%, ${categoryMeta.glow}, #0f1015 70%)`,
+                      background: `radial-gradient(circle at 30% 30%, ${categoryMeta.glow}, #171c31 72%)`,
                     }}
                   />
                 )}

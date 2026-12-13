@@ -46,7 +46,7 @@ export function TrailerModal({ isOpen, onClose, title, trailerUrl, accent }) {
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ type: 'spring', stiffness: 360, damping: 30 }}
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#101116] text-white shadow-2xl"
+            className="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-[#171c31] text-white shadow-2xl"
           >
             {/* Dialog Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 sm:px-6">
