@@ -15,8 +15,8 @@ const SECTION_RULES = [
   },
   {
     num: '02',
-    title: 'Best Watched in 2026',
-    desc: 'Older releases from previous years experienced for the very first time in 2026.',
+    title: 'Best Watched / Played in 2026',
+    desc: 'Older titles from previous years watched or played for the very first time in 2026.',
     colorDark: '#34d399',
     colorLight: '#059669',
     bgDark: 'rgba(52, 211, 153, 0.12)',
@@ -24,8 +24,8 @@ const SECTION_RULES = [
   },
   {
     num: '03',
-    title: 'Bangers in Theatres',
-    desc: 'Movies only — the big-screen theatrical experiences that hit hardest in a packed hall.',
+    title: 'In Theatres',
+    desc: 'Movies only — every movie I went to see in cinemas in 2026, not just the bangers.',
     colorDark: '#fbbf24',
     colorLight: '#d97706',
     bgDark: 'rgba(251, 191, 36, 0.12)',

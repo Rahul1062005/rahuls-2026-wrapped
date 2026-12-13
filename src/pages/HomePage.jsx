@@ -98,6 +98,7 @@ export function HomePage({
                     <MediaSection
                       key={section.key}
                       section={section}
+                      categoryId={activeCategory.id}
                       items={categoryData[section.key] || []}
                       isExpanded={Boolean(expandedSections[key])}
                       onToggle={() => onToggleSection(activeCategory.id, section.key)}

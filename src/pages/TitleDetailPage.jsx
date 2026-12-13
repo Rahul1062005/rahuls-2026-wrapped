@@ -61,6 +61,10 @@ export function TitleDetailPage({ onSelectCategory }) {
   }
 
   const { item, categoryMeta, sectionMeta } = match;
+  const sectionLabel =
+    categoryMeta.id === 'games' && sectionMeta.gamesTitle
+      ? sectionMeta.gamesTitle
+      : sectionMeta.title;
   const hasPoster = Boolean(item.posterUrl && item.posterUrl.trim() && !posterError);
   const ytThumb = getYouTubeThumbnailUrl(item.trailerUrl);
   const watchUrl = getYouTubeWatchUrl(item.trailerUrl);
@@ -148,7 +152,7 @@ export function TitleDetailPage({ onSelectCategory }) {
                   {item.category}
                 </span>
                 <span className="inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
-                  {sectionMeta.title}
+                  {sectionLabel}
                 </span>
               </div>
 
@@ -305,7 +309,7 @@ export function TitleDetailPage({ onSelectCategory }) {
           <section className="mt-16 border-t border-[var(--border-subtle)] pt-12">
             <div className="mb-7 flex items-baseline justify-between">
               <h2 className="font-serif text-2xl text-[var(--text-primary)] sm:text-3xl">
-                More in {sectionMeta.title}
+                More in {sectionLabel}
               </h2>
               <Link
                 to="/"

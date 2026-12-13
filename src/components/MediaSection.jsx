@@ -6,6 +6,7 @@ import { PosterCard } from './PosterCard';
 
 export function MediaSection({
   section,
+  categoryId,
   items,
   isExpanded,
   onToggle,
@@ -24,6 +25,13 @@ export function MediaSection({
   const tileTint = isDark ? section.tintDark : section.tintLight;
   const tileTintHover = isDark ? section.tintHoverDark : section.tintHoverLight;
   const activeBg = hovered || isExpanded ? tileTintHover : tileTint;
+
+  const displayTitle =
+    categoryId === 'games' && section.gamesTitle ? section.gamesTitle : section.title;
+  const displaySubtitle =
+    categoryId === 'games' && section.gamesSubtitle
+      ? section.gamesSubtitle
+      : section.subtitle;
 
   return (
     <motion.section
@@ -48,7 +56,7 @@ export function MediaSection({
           background: `linear-gradient(90deg, ${activeBg} 0%, transparent 88%)`,
         }}
       >
-        {/* Solid colored left spine that thickens/extends slightly on hover */}
+        {/* Solid colored left spine */}
         <motion.span
           aria-hidden="true"
           animate={{ width: hovered || isExpanded ? 6 : 4 }}
@@ -113,7 +121,7 @@ export function MediaSection({
             </span>
           </div>
 
-          {/* Big Title that physically scales up & emerges outward on hover */}
+          {/* Big Title that scales up & emerges outward on hover */}
           <motion.h2
             animate={{
               scale: hovered ? 1.065 : 1,
@@ -123,42 +131,18 @@ export function MediaSection({
             style={{ transformOrigin: 'left center' }}
             className="mt-2.5 font-title text-2xl font-extrabold tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl md:text-[46px]"
           >
-            {section.title}
+            {displayTitle}
           </motion.h2>
 
-          {section.subtitle && (
+          {displaySubtitle && (
             <motion.p
               animate={{ x: hovered ? 10 : 0 }}
               transition={{ type: 'spring', stiffness: 320, damping: 26 }}
               className="mt-1.5 text-sm text-[var(--text-secondary)]"
             >
-              {section.subtitle}
+              {displaySubtitle}
             </motion.p>
           )}
-
-          {/* Mini Title Preview Strip inside the tile */}
-          <motion.div
-            animate={{ x: hovered ? 10 : 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-            className="mt-3.5 flex flex-wrap items-center gap-1.5"
-          >
-            {items.slice(0, 3).map((item) => (
-              <span
-                key={item.id}
-                className="rounded-sm bg-[var(--bg-canvas)]/70 px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)] backdrop-blur-xs"
-              >
-                {item.title}
-              </span>
-            ))}
-            {items.length > 3 && (
-              <span
-                className="px-1 text-[11px] font-semibold"
-                style={{ color: tileColor }}
-              >
-                +{items.length - 3} more
-              </span>
-            )}
-          </motion.div>
         </div>
 
         {/* Arrow Sign emerging outward */}
