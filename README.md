@@ -2,6 +2,8 @@
 
 A personal Year in Review web app for **2026**, built to archive first-time watches and playthroughs across **Movies, Series, Anime, and Games**.
 
+**Live Site:** [rahuls-2026-wrapped.vercel.app](https://rahuls-2026-wrapped.vercel.app/)
+
 > **Core Rule:** No rewatched movies, rewatched shows, or replayed games appear here—every entry is a first-time 2026 experience.
 
 ---
@@ -115,17 +117,3 @@ All entries live in [`src/data/wrappedData.js`](src/data/wrappedData.js). Each i
 
 - Set any sub-section array to `[]` to hide that section automatically.
 - Leave `posterUrl: ''` to display the built-in editorial slot card.
-
----
-
-## Deploying to Vercel
-
-This project includes [`vercel.json`](vercel.json) so direct routes like `/title/movies-best-1` work on page refresh.
-
-1. Go to [vercel.com](https://vercel.com) and sign in with GitHub.
-2. Click **Add New → Project** and import `Rahul1062005/rahuls-2026-wrapped`.
-3. Confirm the auto-detected settings:
-   - **Framework Preset:** Vite
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-4. Click **Deploy**.
